@@ -213,12 +213,12 @@ const Research = () => {
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <Accordion type="single" collapsible className="space-y-4">
+          <Accordion type="single" collapsible className="space-y-4 perspective-1000 transform-style-preserve-3d">
             {researchItems.map((item, index) => (
               <AccordionItem
                 key={item.id}
                 value={item.id}
-                className="rounded-lg px-6 hover:border-accent/50 transition-colors bg-card/8 backdrop-blur-sm border border-white/6"
+                className="rounded-lg px-6 hover:border-accent/50 transition-all duration-300 hover:rotate-y-12 hover:rotate-x-6 transform-gpu bg-card/8 backdrop-blur-sm border border-white/6"
               >
                 <AccordionTrigger className="hover:no-underline py-6">
                   <div className="flex items-start gap-4 text-left">

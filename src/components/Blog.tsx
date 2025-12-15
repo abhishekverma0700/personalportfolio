@@ -246,10 +246,11 @@ const Blog = () => {
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {blogPosts.map((post, index) => (
-              <Card
-                key={post.id}
-                className="group min-w-[350px] md:min-w-[400px] hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer bg-card/8 backdrop-blur-sm border border-white/6 hover:border-accent/50"
-              >
+              <div className="min-w-[350px] md:min-w-[400px] perspective-1000 transform-style-preserve-3d">
+                <Card
+                  key={post.id}
+                  className="group hover:shadow-xl transition-all duration-300 hover:scale-105 hover:rotate-y-12 hover:rotate-x-6 transform-gpu cursor-pointer bg-card/8 backdrop-blur-sm border border-white/6 hover:border-accent/50"
+                >
                 <CardHeader>
                   <div className="flex items-center justify-between mb-3">
                     <span className="px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-semibold">
@@ -272,6 +273,7 @@ const Blog = () => {
                   </div>
                 </CardContent>
               </Card>
+              </div>
             ))}
           </div>
 

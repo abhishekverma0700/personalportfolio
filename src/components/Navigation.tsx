@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState<string>("home");
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,19 +52,24 @@ const Navigation = () => {
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-card/95 backdrop-blur-lg shadow-lg"
-          : "bg-transparent"
-      }`}
-      aria-label="Primary navigation"
-    >
+    <>
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 z-50 origin-left"
+        style={{ scaleX: scrollYProgress }}
+      />
+      <nav
+        className={`fixed top-1 left-0 right-0 z-40 transition-all duration-300 ${
+          isScrolled
+            ? "bg-black/80 backdrop-blur-xl shadow-lg"
+            : "bg-transparent"
+        }`}
+        aria-label="Primary navigation"
+      >
       <div className="container mx-auto px-6 py-3">
         <div className="flex items-center justify-between">
           <button
             onClick={() => scrollToSection("home")}
-            className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+            className="text-2xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
             aria-label="Go to home"
           >
             AV
@@ -80,7 +87,12 @@ const Navigation = () => {
                 aria-current={currentSection === item.id ? "page" : undefined}
               >
                 {item.label}
-                <span className={`absolute bottom-0 left-0 h-0.5 bg-accent transition-all ${currentSection === item.id ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                <motion.span
+                  className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500"
+                  initial={false}
+                  animate={{ width: currentSection === item.id ? '100%' : 0 }}
+                  transition={{ duration: 0.3 }}
+                />
               </button>
             ))}
           </div>
@@ -119,6 +131,7 @@ const Navigation = () => {
         )}
       </div>
     </nav>
+    </>
   );
 };
 

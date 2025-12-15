@@ -41,28 +41,28 @@ const Footer = () => {
             <div className="flex gap-4">
               <a
                 href="https://github.com/abhishekverma0700"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors"
+                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors hover:rotate-y-12 hover:rotate-x-6 transform-gpu"
                 aria-label="GitHub"
               >
                 <Github className="w-5 h-5" />
               </a>
               <a
                 href="https://in.linkedin.com/"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors"
+                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors hover:rotate-y-12 hover:rotate-x-6 transform-gpu"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
                 href="#"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors"
+                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors hover:rotate-y-12 hover:rotate-x-6 transform-gpu"
                 aria-label="Twitter"
               >
                 <Twitter className="w-5 h-5" />
               </a>
               <a
                 href="mailto:abhishekverma0700@gmail.com"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors"
+                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-accent/20 transition-colors hover:rotate-y-12 hover:rotate-x-6 transform-gpu"
                 aria-label="Email"
               >
                 <Mail className="w-5 h-5" />

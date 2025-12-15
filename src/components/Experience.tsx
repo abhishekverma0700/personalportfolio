@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Briefcase, Calendar } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 const experiences = [
  /* {
@@ -30,6 +32,11 @@ const Experience = () => {
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const { ref: sectionRef, inView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -138,7 +145,7 @@ const Experience = () => {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Professional Experience
+            Work Experience
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             A journey of growth, learning, and innovation across various tech domains
@@ -147,7 +154,7 @@ const Experience = () => {
 
         <div className="relative max-w-5xl mx-auto">
           {/* Timeline line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-border" />
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-400 via-purple-500 to-pink-500 rounded-full" />
 
           {experiences.map((exp, index) => (
             <div
@@ -165,13 +172,13 @@ const Experience = () => {
                 <div className="flex-1" />
                 
                 {/* Timeline dot */}
-                <div className="absolute left-8 md:left-1/2 w-4 h-4 bg-accent rounded-full transform -translate-x-1/2 border-4 border-background shadow-lg animate-glow" />
+                <div className="absolute left-8 md:left-1/2 w-4 h-4 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full transform -translate-x-1/2 border-4 border-black shadow-lg animate-glow" />
                 
-                <div className="flex-1 pl-16 md:pl-0 relative">
+                <div className="flex-1 pl-16 md:pl-0 relative perspective-1000 transform-style-preserve-3d">
                   {/* decorative floating accents next to each card */}
                   <span className="absolute -left-6 top-6 w-2 h-2 bg-accent rounded-full animate-float opacity-90" />
                   <span className="absolute -left-10 top-16 w-2 h-2 bg-accent rounded-full animate-float opacity-80" style={{ animationDelay: '0.6s' }} />
-                  <Card className={`bg-card/8 backdrop-blur-sm border border-white/6 hover:shadow-xl transition-all duration-300 hover:scale-105 animate-fade-in-up ${index % 2 === 0 ? "md:mr-12" : "md:ml-12"}`}>
+                  <Card className={`bg-slate-900/50 backdrop-blur-sm border border-slate-700 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:rotate-y-12 hover:rotate-x-6 transform-gpu animate-fade-in-up ${index % 2 === 0 ? "md:mr-12" : "md:ml-12"}`}>
                     <CardHeader>
                       <div className="flex items-start justify-between">
                         <div>

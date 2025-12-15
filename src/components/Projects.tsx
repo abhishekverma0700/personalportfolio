@@ -256,7 +256,7 @@ const Projects = () => {
             <div
               key={project.id}
               ref={(el) => (cardRefs.current[index] = el)}
-              className={`transition-all duration-700 animate-fade-in-up group ${
+              className={`transition-all duration-700 animate-fade-in-up group perspective-1000 transform-style-preserve-3d ${
                 visibleCards.includes(index)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-10"
@@ -264,7 +264,7 @@ const Projects = () => {
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               <Card
-                className="h-full hover:shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer bg-card/8 backdrop-blur-sm border border-white/6 hover:border-accent/50"
+                className="h-full hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:rotate-y-12 hover:rotate-x-6 transform-gpu cursor-pointer bg-card/8 backdrop-blur-sm border border-white/6 hover:border-accent/50"
                 onClick={() => setSelectedProject(project)}
               >
                 <CardHeader>

@@ -186,10 +186,10 @@ const Certificates = () => {
         </div>
 
         <div className="max-w-4xl mx-auto relative">
-          <div className="relative overflow-hidden rounded-2xl">
+          <div className="relative overflow-hidden rounded-2xl perspective-1000 transform-style-preserve-3d">
             <div className="absolute -left-6 top-6 w-2 h-2 bg-accent rounded-full animate-float opacity-90" />
             <div className="absolute -left-10 top-20 w-2 h-2 bg-accent rounded-full animate-float opacity-80" style={{ animationDelay: '0.6s' }} />
-            <Card className="bg-card/8 backdrop-blur-sm border border-white/6 hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Card className="bg-card/8 backdrop-blur-sm border border-white/6 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:rotate-y-12 hover:rotate-x-6 transform-gpu">
               <CardContent className="p-8 md:p-12">
                 <div className="flex items-start gap-4 mb-6">
                   <div className="p-3 bg-accent/10 rounded-lg">
